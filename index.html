@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101426">
+<title>ИКТ • Трекер подготовки</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#0c1020;--panel:#151b30;--panel2:#1b2340;--text:#f4f6ff;--muted:#9ba6c5;--line:#2a3454;--purple:#8b7cff;--cyan:#4dd8d0;--yellow:#ffd166;--green:#58d6a2;--red:#ff7788}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#25204c 0,transparent 30%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;color:inherit}.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.side{padding:26px 18px;border-right:1px solid var(--line);background:#0d1223;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px;margin:0 8px 35px}.logo{width:39px;height:39px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,var(--purple),#4cbbd9);font-size:20px}.nav{display:grid;gap:8px}.nav button{padding:12px 14px;text-align:left;border-radius:12px;background:transparent;color:var(--muted);display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:#202746;color:white}.side-foot{position:absolute;bottom:22px;left:22px;right:22px;color:var(--muted);font-size:12px}.main{padding:32px clamp(18px,4vw,52px);max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.top h1{font-size:clamp(25px,4vw,36px);line-height:1.15;margin:6px 0}.sub{color:var(--muted);margin:0}.date-pill,.pill{border:1px solid var(--line);background:#171e35;padding:9px 13px;border-radius:999px;color:#cbd3ef;font-size:12px}.view{display:none}.view.active{display:block}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.card{background:linear-gradient(145deg,rgba(27,35,64,.96),rgba(19,25,45,.96));border:1px solid var(--line);border-radius:18px;padding:19px;box-shadow:0 12px 35px #05081433}.stat-label{color:var(--muted);font-size:13px}.stat-value{font-size:29px;font-weight:800;margin:7px 0 2px}.stat-note{font-size:12px;color:var(--muted)}.accent{color:var(--cyan)}.dash-grid{grid-template-columns:1.45fr 1fr}.card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.card h2,.card h3{margin:0;font-size:17px}.link-btn{background:transparent;color:var(--cyan);font-size:13px}.progress-track{height:9px;background:#303956;border-radius:99px;overflow:hidden}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--cyan));border-radius:99px;transition:width .3s}.overall{display:flex;justify-content:space-between;align-items:end;margin:14px 0 9px}.big-percent{font-size:34px;font-weight:850}.subject{display:grid;grid-template-columns:120px 1fr 42px;gap:12px;align-items:center;margin:15px 0;font-size:13px}.subject .progress-track{height:7px}.subject-name{color:#dce2fa}.subject-pct{text-align:right;color:var(--muted)}.task{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #2a345455}.task:last-child{border:0}.check{width:22px;height:22px;border:1px solid #657096;border-radius:7px;background:transparent;flex:none;display:grid;place-items:center}.check.done{background:var(--green);border-color:var(--green);color:#10251e}.task-main{flex:1;min-width:0}.task-title{font-weight:650}.task-meta{font-size:12px;color:var(--muted)}.tag{font-size:11px;border-radius:7px;padding:4px 8px;background:#2b3150;color:#c8cfff}.tag.easy{color:var(--green)}.tag.medium{color:var(--yellow)}.tag.hard{color:var(--red)}.btn{background:linear-gradient(135deg,var(--purple),#6b72e8);padding:10px 15px;border-radius:11px;font-weight:700}.btn.secondary{background:#283150;color:#e1e7ff;border:1px solid #394568}.btn.small{padding:7px 10px;font-size:12px}.btn:disabled{opacity:.45;cursor:not-allowed}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:17px}.field{background:#10172b;border:1px solid #34405f;color:var(--text);padding:10px 12px;border-radius:10px;min-width:0;outline:none}.field:focus{border-color:var(--purple)}.field::placeholder{color:#7884a8}.tasks-layout{grid-template-columns:1fr 300px}.task-list .task{padding:14px 0}.empty{text-align:center;color:var(--muted);padding:25px}.topic-grid{grid-template-columns:repeat(3,1fr)}.topic-card{min-height:150px;display:flex;flex-direction:column;justify-content:space-between}.topic-icon{font-size:25px}.topic-card p{margin:5px 0;color:var(--muted);font-size:13px}.topic-card strong{font-size:15px}.quiz-question{font-size:19px;font-weight:750;margin:18px 0}.answers{display:grid;gap:9px}.answer{padding:13px 14px;text-align:left;background:#202946;border:1px solid #394568;border-radius:11px}.answer:hover{border-color:var(--purple)}.answer.correct{border-color:var(--green);background:#173d39}.answer.wrong{border-color:var(--red);background:#452733}.feedback{margin-top:12px;color:var(--muted);min-height:24px}.timer-wrap{text-align:center;padding:25px}.timer{font-size:68px;font-weight:850;letter-spacing:-3px;margin:12px 0}.timer-mode{color:var(--cyan);font-weight:700}.timer-actions{display:flex;justify-content:center;gap:10px}.notes{width:100%;min-height:220px;resize:vertical}.modal{position:fixed;inset:0;background:#050815cc;display:none;place-items:center;padding:18px;z-index:10}.modal.show{display:grid}.modal-box{width:min(500px,100%);background:#171e35;border:1px solid var(--line);border-radius:18px;padding:22px}.modal-box h2{margin-top:0}.form-grid{display:grid;gap:12px}.form-grid label{display:grid;gap:6px;color:var(--muted);font-size:13px}.toast{position:fixed;bottom:22px;right:22px;background:#243354;border:1px solid #52638d;padding:12px 16px;border-radius:12px;display:none;z-index:20}.toast.show{display:block}.footer-note{font-size:12px;color:var(--muted);margin-top:18px}.sync{display:inline-flex;align-items:center;gap:7px}.dot{width:7px;height:7px;background:var(--yellow);border-radius:50%}.dot.online{background:var(--green)}
+@media(max-width:950px){.app{grid-template-columns:1fr}.side{height:auto;position:relative;padding:13px 15px;border-right:0;border-bottom:1px solid var(--line)}.brand{margin:0 5px 12px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px 12px}.side-foot{display:none}.main{padding-top:22px}.stats{grid-template-columns:repeat(2,1fr)}.dash-grid,.tasks-layout{grid-template-columns:1fr}.topic-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.top{align-items:flex-start;flex-direction:column}.stats{gap:10px}.card{padding:15px}.stat-value{font-size:24px}.subject{grid-template-columns:95px 1fr 35px}.topic-grid{grid-template-columns:1fr 1fr}.timer{font-size:55px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="brand"><div class="logo">⌘</div><span>ИКТ <span style="color:var(--cyan)">TRACKER</span></span></div>
+  <nav class="nav">
+    <button class="active" data-view="dashboard">◫ Обзор</button>
+    <button data-view="tasks">☑ Задачи</button>
+    <button data-view="topics">▦ Темы ИКТ</button>
+    <button data-view="quiz">✦ Мини-тест</button>
+    <button data-view="focus">◷ Фокус</button>
+    <button data-view="notes">▤ Мои заметки</button>
+  </nav>
+  <div class="side-foot"><div class="sync"><span class="dot" id="syncDot"></span><span id="syncText">Локальное сохранение</span></div><p>Твой план. Твой темп. Твой результат.</p></div>
+</aside>
+<main class="main">
+  <header class="top">
+    <div><div class="eyebrow">Путь к итоговой аттестации</div><h1 id="greeting">Привет! Пора прокачать ИКТ 👋</h1><p class="sub">Маленькие шаги сегодня — уверенность на экзамене завтра.</p></div>
+    <div class="date-pill" id="today"></div>
+  </header>
+
+  <section class="view active" id="dashboard">
+    <div class="grid stats">
+      <div class="card"><div class="stat-label">Общий прогресс</div><div class="stat-value accent" id="statProgress">0%</div><div class="stat-note">по всем учебным темам</div></div>
+      <div class="card"><div class="stat-label">Выполнено задач</div><div class="stat-value" id="statDone">0/0</div><div class="stat-note">каждый шаг имеет значение</div></div>
+      <div class="card"><div class="stat-label">Дни подготовки</div><div class="stat-value" id="statDays">1</div><div class="stat-note">сегодня — отличный день</div></div>
+      <div class="card"><div class="stat-label">Серия занятий</div><div class="stat-value" id="statStreak">🔥 0</div><div class="stat-note">дней подряд с активностью</div></div>
+    </div>
+    <div class="grid dash-grid">
+      <div class="card">
+        <div class="card-head"><h2>Твой прогресс по темам</h2><span class="pill">Цель: 100%</span></div>
+        <div class="overall"><span class="stat-label">Подготовка завершена</span><strong class="big-percent" id="overallPercent">0%</strong></div>
+        <div class="progress-track"><div class="progress-fill" id="overallBar"></div></div>
+        <div id="subjectProgress"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>План на сегодня</h2><button class="link-btn" onclick="showView('tasks')">Все задачи →</button></div>
+        <div id="todayTasks"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>Ближайшая цель 🎯</h2><span class="tag">Твой челлендж</span></div>
+        <h3 style="font-size:22px;margin:8px 0">Сделай 3 задачи</h3><p class="sub">Выполни три учебных шага и приблизься к своей цели.</p>
+        <div class="progress-track" style="margin:16px 0 8px"><div class="progress-fill" id="goalBar"></div></div><div class="stat-note" id="goalText">0 из 3 задач сегодня</div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>Совет дня 💡</h2></div>
+        <p style="font-size:16px;margin:0">Не пытайся выучить всё за один вечер. Повторяй материал короткими блоками, решай задания и возвращайся к сложным темам.</p>
+        <p class="stat-note" style="margin-top:12px">20–25 минут концентрации лучше, чем долгое занятие без перерыва.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="tasks">
+    <div class="card-head"><div><h2>Учебные задачи</h2><p class="sub">Отмечай выполненное и следи за результатом.</p></div><button class="btn" onclick="openTaskModal()">＋ Добавить задачу</button></div>
+    <div class="toolbar"><input class="field" id="taskSearch" placeholder="Поиск задачи..." oninput="renderTasks()"><select class="field" id="taskFilter" onchange="renderTasks()"><option value="all">Все задачи</option><option value="active">Не выполнены</option><option value="done">Выполнены</option></select><select class="field" id="taskSubject" onchange="renderTasks()"><option value="all">Все темы</option></select></div>
+    <div class="grid tasks-layout"><div class="card task-list" id="taskList"></div><div class="card"><h3>Как готовиться эффективнее?</h3><p class="sub">1. Выбери одну тему.</p><p class="sub">2. Разбери теорию.</p><p class="sub">3. Выполни практическое задание.</p><p class="sub">4. Повтори ошибки.</p><hr style="border-color:var(--line);margin:18px 0"><div class="stat-label">Подсказка</div><p>Сначала выполняй важные и сложные задачи, пока больше всего энергии.</p></div></div>
+  </section>
+
+  <section class="view" id="topics">
+    <div class="card-head"><div><h2>Карта тем ИКТ</h2><p class="sub">Основные направления для повторения перед аттестацией.</p></div></div>
+    <div class="grid topic-grid" id="topicGrid"></div>
+    <p class="footer-note">Список тем можно адаптировать под программу твоего учебного заведения.</p>
+  </section>
+
+  <section class="view" id="quiz">
+    <div class="card" style="max-width:760px;margin:auto">
+      <div class="card-head"><div><div class="eyebrow">Проверь себя</div><h2>Мини-тест по ИКТ</h2></div><span class="pill" id="quizCount">Вопрос 1/8</span></div>
+      <div class="progress-track"><div class="progress-fill" id="quizBar" style="width:0%"></div></div>
+      <div id="quizArea"><div class="quiz-question" id="question">Загрузка вопроса...</div><div class="answers" id="answers"></div><div class="feedback" id="feedback"></div><button class="btn" id="nextQuestion" style="margin-top:15px" disabled onclick="nextQuiz()">Следующий вопрос →</button></div>
+      <div id="quizResult" style="display:none;text-align:center;padding:30px 10px"><div style="font-size:44px">🏆</div><h2>Тест завершён!</h2><div class="stat-value accent" id="quizScore"></div><p class="sub" id="quizMessage"></p><button class="btn" onclick="startQuiz()">Пройти ещё раз</button></div>
+    </div>
+  </section>
+
+  <section class="view" id="focus">
+    <div class="card timer-wrap" style="max-width:650px;margin:auto">
+      <div class="eyebrow">Режим концентрации</div><h2 style="font-size:23px;margin:6px 0">Время для учёбы</h2><p class="sub">Убери отвлекающие факторы и сосредоточься на одной задаче.</p>
+      <div class="timer-mode" id="timerMode">ФОКУС • 25 МИНУТ</div><div class="timer" id="timer">25:00</div>
+      <div class="timer-actions"><button class="btn" id="timerStart" onclick="toggleTimer()">▶ Старт</button><button class="btn secondary" onclick="resetTimer()">↺ Сбросить</button><button class="btn secondary" onclick="setBreak()">☕ Перерыв</button></div>
+      <p class="footer-note">После завершения блока сделай небольшой перерыв. Не забывай отдыхать.</p>
+    </div>
+  </section>
+
+  <section class="view" id="notes">
+    <div class="card"><div class="card-head"><div><h2>Мои заметки</h2><p class="sub">Формулы, определения и важные подсказки.</p></div><span class="tag">Автосохранение</span></div><textarea class="field notes" id="notesArea" placeholder="Напиши сюда то, что важно повторить..."></textarea><div class="footer-note" id="notesStatus">Заметки сохраняются на этом устройстве.</div></div>
+  </section>
+  <p class="footer-note">ИКТ TRACKER · Учебный проект · Данные сохраняются автоматически.</p>
+</main>
+</div>
+
+<div class="modal" id="taskModal"><div class="modal-box"><div class="card-head"><h2>Новая задача</h2><button class="link-btn" onclick="closeTaskModal()">✕</button></div><form class="form-grid" id="taskForm"><label>Название задачи<input class="field" id="newTaskTitle" required maxlength="90" placeholder="Например: повторить IP-адресацию"></label><label>Тема<select class="field" id="newTaskSubject"></select></label><label>Сложность<select class="field" id="newTaskDifficulty"><option value="easy">Лёгкая</option><option value="medium" selected>Средняя</option><option value="hard">Сложная</option></select></label><label>Дата выполнения<input class="field" id="newTaskDate" type="date"></label><button class="btn" type="submit">Добавить задачу</button></form></div></div>
+<div class="toast" id="toast"></div>
+<script>
+/* SUPABASE: вставь URL и anon key из Settings → API в проекте Supabase.
+   Если оставить пустыми, приложение работает автономно через localStorage. */
+const SUPABASE_URL = "";
+const SUPABASE_ANON_KEY = "";
+const topics = [
+ {id:"basics",name:"Основы ИКТ",icon:"💻",desc:"Информация, устройства, ПО и операционные системы"},
+ {id:"networks",name:"Компьютерные сети",icon:"🌐",desc:"IP-адресация, протоколы, маршрутизаторы и LAN"},
+ {id:"security",name:"Кибербезопасность",icon:"🛡️",desc:"Пароли, угрозы, защита данных и резервные копии"},
+ {id:"office",name:"Офисные программы",icon:"📊",desc:"Word, Excel, PowerPoint и работа с документами"},
+ {id:"programming",name:"Программирование",icon:"⌨️",desc:"Алгоритмы, Python, переменные и функции"},
+ {id:"databases",name:"Базы данных",icon:"🗄️",desc:"Таблицы, записи, поля, ключи и SQL"}
+];
+const initialTasks=[
+ ["Повторить виды компьютерных устройств","basics","easy"],
+ ["Разобрать системное и прикладное ПО","basics","medium"],
+ ["Повторить IP-адрес и маску подсети","networks","hard"],
+ ["Изучить назначение DNS и DHCP","networks","medium"],
+ ["Составить памятку по надёжным паролям","security","easy"],
+ ["Повторить фишинг и вредоносные программы","security","medium"],
+ ["Повторить формулы и функции Excel","office","medium"],
+ ["Повторить алгоритмы и типы данных Python","programming","hard"],
+ ["Разобрать таблицы и первичные ключи","databases","medium"]
+].map((x,i)=>({id:"seed"+i,title:x[0],subject:x[1],difficulty:x[2],done:false,date:new Date().toISOString().slice(0,10)}));
+const questions=[
+ {q:"Какое устройство соединяет разные компьютерные сети?",a:["Коммутатор","Маршрутизатор","Принтер","Сканер"],c:1,e:"Маршрутизатор передаёт пакеты между разными сетями."},
+ {q:"Что означает аббревиатура CPU?",a:["Центральное процессорное устройство","Оперативная память","Сетевой адаптер","Жёсткий диск"],c:0,e:"CPU — Central Processing Unit, центральный процессор."},
+ {q:"Какой протокол обычно используется для защищённого доступа к веб-сайтам?",a:["HTTP","FTP","HTTPS","SMTP"],c:2,e:"HTTPS защищает соединение с помощью шифрования TLS."},
+ {q:"Что из перечисленного является системой управления базами данных?",a:["PowerPoint","MySQL","Paint","Notepad"],c:1,e:"MySQL — система управления реляционными базами данных."},
+ {q:"Какой тип данных обычно хранит значение True или False?",a:["Строка","Целое число","Логический","Вещественный"],c:2,e:"Логический тип хранит два значения: True и False."},
+ {q:"Для чего чаще всего используют электронные таблицы?",a:["Монтаж видео","Расчёты и анализ данных","Создание сетевых кабелей","Установка ОС"],c:1,e:"Таблицы позволяют выполнять расчёты, сортировку и анализ данных."},
+ {q:"Что такое фишинг?",a:["Метод сжатия файлов","Попытка обманом получить конфиденциальные данные","Вид компьютерной памяти","Способ охлаждения ПК"],c:1,e:"Фишинг — обманные сообщения или сайты, созданные для кражи данных."},
+ {q:"Как называется точное описание последовательности действий для решения задачи?",a:["Алгоритм","Архив","Драйвер","Каталог"],c:0,e:"Алгоритм — конечная последовательность понятных шагов для решения задачи."}
+];
+const $=id=>document.getElementById(id);
+let state={tasks:initialTasks,notes:"",startDate:new Date().toISOString().slice(0,10),activity:[],streak:0};
+let db=null,remoteReady=false;
+try{if(SUPABASE_URL&&SUPABASE_ANON_KEY&&window.supabase){db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);remoteReady=true;}}catch(e){console.warn(e);}
+function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2400)}
+function save(){localStorage.setItem("iktTrackerData",JSON.stringify(state));$("syncText").textContent=remoteReady?"Supabase подключён*":"Локальное сохранение";$("syncDot").classList.toggle("online",remoteReady);if(remoteReady)syncRemote();}
+async function syncRemote(){/* Для облачной синхронизации создайте таблицу tracker_data (id text primary key, payload jsonb)
+   и включите RLS-политику для учебного прототипа. Не публикуйте service_role key. */
+ try{const {error}=await db.from("tracker_data").upsert({id:"demo-student",payload:state});if(error)console.warn("Supabase:",error.message);}catch(e){console.warn(e);}}
+async function loadRemote(){if(!remoteReady)return;try{const {data,error}=await db.from("tracker_data").select("payload").eq("id","demo-student").maybeSingle();if(!error&&data?.payload){state={...state,...data.payload};localStorage.setItem("iktTrackerData",JSON.stringify(state));renderAll();}}catch(e){console.warn(e);}}
+function load(){try{const saved=JSON.parse(localStorage.getItem("iktTrackerData"));if(saved)state={...state,...saved};}catch(e){}if(!state.tasks?.length)state.tasks=initialTasks; if(!state.activity)state.activity=[];}
+function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===id));if(id==="tasks")renderTasks();if(id==="topics")renderTopics();if(id==="dashboard")renderDashboard();if(id==="quiz"&&!quizStarted)startQuiz();window.scrollTo({top:0,behavior:"smooth"});}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+function subjectName(id){return topics.find(t=>t.id===id)?.name||"Другое"}
+function taskDone(t){t.done=!t.done;if(t.done){state.activity.push(new Date().toISOString().slice(0,10));state.activity=[...new Set(state.activity)];}save();renderAll();}
+function renderDashboard(){
+ const done=state.tasks.filter(t=>t.done).length,total=state.tasks.length,pct=total?Math.round(done/total*100):0;
+ $("statProgress").textContent=pct+"%";$("statDone").textContent=done+"/"+total;$("overallPercent").textContent=pct+"%";$("overallBar").style.width=pct+"%";
+ const days=Math.max(1,Math.floor((Date.now()-new Date(state.startDate))/86400000)+1);$("statDays").textContent=days;
+ let streak=0,d=new Date();for(let i=0;i<365;i++){let s=d.toISOString().slice(0,10);if(state.activity.includes(s)){streak++;d.setDate(d.getDate()-1);}else if(i===0){d.setDate(d.getDate()-1);}else break;}$("statStreak").textContent="🔥 "+streak;
+ $("subjectProgress").innerHTML=topics.map(t=>{let a=state.tasks.filter(x=>x.subject===t.id),n=a.filter(x=>x.done).length,p=a.length?Math.round(n/a.length*100):0;return `<div class="subject"><span class="subject-name">${t.icon} ${t.name}</span><div class="progress-track"><div class="progress-fill" style="width:${p}%"></div></div><span class="subject-pct">${p}%</span></div>`}).join("");
+ let today=new Date().toISOString().slice(0,10),list=state.tasks.filter(t=>!t.done&&(t.date===today||!t.date)).slice(0,4);$("todayTasks").innerHTML=list.length?list.map(t=>`<div class="task"><button class="check" onclick="completeTask('${t.id}')"></button><div class="task-main"><div class="task-title">${escapeHtml(t.title)}</div><div class="task-meta">${subjectName(t.subject)}</div></div></div>`).join(""):'<div class="empty">На сегодня всё выполнено. Отличная работа! ✨</div>';
+ let todayDone=state.tasks.filter(t=>t.done&&t.date===today).length;$("goalBar").style.width=Math.min(100,todayDone/3*100)+"%";$("goalText").textContent=`${Math.min(todayDone,3)} из 3 задач на сегодня`;
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function completeTask(id){let t=state.tasks.find(x=>x.id===id);if(t)taskDone(t);}
+function renderTasks(){
+ let search=$("taskSearch").value.toLowerCase(),filter=$("taskFilter").value,sub=$("taskSubject").value;
+ let arr=state.tasks.filter(t=>(t.title.toLowerCase().includes(search))&&(filter==="all"||(filter==="done"?t.done:!t.done))&&(sub==="all"||t.subject===sub));
+ $("taskList").innerHTML=arr.length?arr.map(t=>`<div class="task"><button class="check ${t.done?"done":""}" onclick="completeTask('${t.id}')">${t.done?"✓":""}</button><div class="task-main"><div class="task-title" style="${t.done?"text-decoration:line-through;color:var(--muted)":""}">${escapeHtml(t.title)}</div><div class="task-meta">${subjectName(t.subject)} · ${t.date||"Без даты"}</div></div><span class="tag ${t.difficulty}">${t.difficulty==="easy"?"Легко":t.difficulty==="hard"?"Сложно":"Средне"}</span><button class="link-btn" title="Удалить" onclick="deleteTask('${t.id}')">✕</button></div>`).join(""):'<div class="empty">Задачи не найдены. Добавь новую или измени фильтр.</div>';
+}
+function deleteTask(id){state.tasks=state.tasks.filter(t=>t.id!==id);save();renderAll();toast("Задача удалена");}
+function renderTopics(){$("topicGrid").innerHTML=topics.map(t=>{let a=state.tasks.filter(x=>x.subject===t.id),n=a.filter(x=>x.done).length,p=a.length?Math.round(n/a.length*100):0;return `<div class="card topic-card"><div><div class="topic-icon">${t.icon}</div><strong>${t.name}</strong><p>${t.desc}</p></div><div><div class="progress-track"><div class="progress-fill" style="width:${p}%"></div></div><div class="stat-note" style="margin-top:7px">${n} из ${a.length} задач · ${p}%</div></div></div>`}).join("")}
+function openTaskModal(){$("taskModal").classList.add("show");$("newTaskTitle").focus()}
+function closeTaskModal(){$("taskModal").classList.remove("show")}
+$("taskForm").addEventListener("submit",e=>{e.preventDefault();state.tasks.unshift({id:"t"+Date.now(),title:$("newTaskTitle").value.trim(),subject:$("newTaskSubject").value,difficulty:$("newTaskDifficulty").value,date:$("newTaskDate").value,done:false});save();e.target.reset();closeTaskModal();renderAll();toast("Задача добавлена!");});
+function renderAll(){renderDashboard();renderTasks();renderTopics();$("notesArea").value=state.notes||"";}
+$("taskSubject").innerHTML='<option value="all">Все темы</option>'+topics.map(t=>`<option value="${t.id}">${t.name}</option>`).join("");
+$("newTaskSubject").innerHTML=topics.map(t=>`<option value="${t.id}">${t.name}</option>`).join("");
+$("today").textContent=new Intl.DateTimeFormat("ru-RU",{weekday:"long",day:"numeric",month:"long"}).format(new Date());
+$("notesArea").addEventListener("input",()=>{state.notes=$("notesArea").value;save();$("notesStatus").textContent="Сохранено · "+new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});});
+let quizIndex=0,quizScore=0,quizAnswered=false,quizStarted=false;
+function startQuiz(){quizIndex=0;quizScore=0;quizAnswered=false;quizStarted=true;$("quizArea").style.display="block";$("quizResult").style.display="none";showQuestion();}
+function showQuestion(){let q=questions[quizIndex];$("quizCount").textContent=`Вопрос ${quizIndex+1}/${questions.length}`;$("quizBar").style.width=(quizIndex/questions.length*100)+"%";$("question").textContent=q.q;$("answers").innerHTML=q.a.map((a,i)=>`<button class="answer" onclick="chooseAnswer(${i})">${String.fromCharCode(65+i)}. ${a}</button>`).join("");$("feedback").textContent="Выбери один правильный ответ.";$("nextQuestion").disabled=true;$("nextQuestion").textContent=quizIndex===questions.length-1?"Посмотреть результат":"Следующий вопрос →";quizAnswered=false;}
+function chooseAnswer(i){if(quizAnswered)return;quizAnswered=true;let q=questions[quizIndex],buttons=[...$("answers").children];buttons.forEach((b,n)=>{b.disabled=true;if(n===q.c)b.classList.add("correct");else if(n===i)b.classList.add("wrong");});if(i===q.c){quizScore++;$("feedback").textContent="Верно! "+q.e;}else $("feedback").textContent="Почти! "+q.e;$("nextQuestion").disabled=false;}
+function nextQuiz(){if(!quizAnswered)return;if(quizIndex<questions.length-1){quizIndex++;showQuestion();}else{$("quizArea").style.display="none";$("quizResult").style.display="block";$("quizBar").style.width="100%";$("quizScore").textContent=quizScore+" / "+questions.length;$("quizMessage").textContent=quizScore>=7?"Отличный результат! Ты хорошо подготовлен(а).":quizScore>=5?"Хорошая работа! Повтори вопросы, где были ошибки.":"Это хорошая возможность узнать, что стоит повторить. Попробуй ещё раз!";}}
+let timerSeconds=25*60,timerInterval=null,isBreak=false;
+function drawTimer(){$("timer").textContent=String(Math.floor(timerSeconds/60)).padStart(2,"0")+":"+String(timerSeconds%60).padStart(2,"0");}
+function toggleTimer(){if(timerInterval){clearInterval(timerInterval);timerInterval=null;$("timerStart").textContent="▶ Продолжить";return;}$("timerStart").textContent="Ⅱ Пауза";timerInterval=setInterval(()=>{timerSeconds--;drawTimer();if(timerSeconds<=0){clearInterval(timerInterval);timerInterval=null;$("timerStart").textContent="▶ Старт";toast(isBreak?"Перерыв окончен!":"Фокус-блок завершён. Время отдохнуть!");}},1000);}
+function resetTimer(){clearInterval(timerInterval);timerInterval=null;isBreak=false;timerSeconds=25*60;$("timerMode").textContent="ФОКУС • 25 МИНУТ";$("timerStart").textContent="▶ Старт";drawTimer();}
+function setBreak(){clearInterval(timerInterval);timerInterval=null;isBreak=true;timerSeconds=5*60;$("timerMode").textContent="ПЕРЕРЫВ • 5 МИНУТ";$("timerStart").textContent="▶ Старт";drawTimer();}
+load();renderAll();loadRemote();
+</script>
+</body>
+</html>
